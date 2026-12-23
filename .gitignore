@@ -19,3 +19,9 @@ Thumbs.db
 # Logs & temp
 *.log
 logs/
+
+# Neon CLI / Node tooling
+node_modules/
+.neon
+.neon
+node_modules/

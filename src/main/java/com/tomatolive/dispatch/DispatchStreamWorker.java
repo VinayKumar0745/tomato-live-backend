@@ -70,6 +70,7 @@ public class DispatchStreamWorker {
     }
 
     @Scheduled(fixedDelay = 500)
+    @SuppressWarnings("unchecked")
     public int pollAndProcess() {
         try {
             ensureConsumerGroup();

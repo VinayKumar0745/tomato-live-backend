@@ -3,7 +3,6 @@ package com.tomatolive.order;
 import com.tomatolive.auth.AuthUserPrincipal;
 import com.tomatolive.common.ApiException;
 import com.tomatolive.dispatch.AssignmentStatus;
-import com.tomatolive.dispatch.RiderAssignment;
 import com.tomatolive.dispatch.RiderAssignmentRepository;
 import com.tomatolive.restaurant.Restaurant;
 import com.tomatolive.restaurant.RestaurantRepository;
