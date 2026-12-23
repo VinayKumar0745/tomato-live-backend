@@ -263,3 +263,23 @@ Swagger UI will be available at `http://localhost:8080/docs`, and health check a
 - [x] **Phase 10**: AI customer support & delay classification
 - [x] **Phase 11**: Evaluation hooks (`/api/eval/actors`), Testcontainers & 200-order simulator
 - [x] **Phase 12**: Deployment (`Dockerfile`, `docker-compose.yml`) & final documentation
+
+---
+
+## Test Logins & Evaluation Actors
+
+Register test users via `POST /api/auth/register` (roles: `CUSTOMER`, `RESTAURANT`, `RIDER`) or seed batch actors with valid JWTs via `POST /api/eval/actors` when `APP_EVAL_ENABLED=true`:
+
+| Role | How to Obtain JWT |
+| :--- | :--- |
+| `CUSTOMER` | `POST /api/auth/register` (`role: "CUSTOMER"`) or `customers[].token` from `/api/eval/actors` |
+| `RESTAURANT` | `POST /api/auth/register` (`role: "RESTAURANT"`) or `restaurants[].token` from `/api/eval/actors` |
+| `RIDER` | `POST /api/auth/register` (`role: "RIDER"`) or `riders[].token` from `/api/eval/actors` |
+| `ADMIN` | Seeded directly in DB (`ADMIN` self-registration is blocked with `403`) |
+
+---
+
+## AI Usage Log
+
+- **Development Assistance**: Used an AI coding assistant across Phases 1–12 for scaffolding Spring Boot modules, Flyway SQL migrations, Testcontainers concurrency tests, and documentation; all architecture decisions, lock ordering (`orders → rider_offers → riders`), Transactional Outbox, HMAC-SHA256 verification, and test suites were verified via `mvn clean test` (`48/48` passing) and live Docker Compose smoke tests.
+- **Runtime AI Feature (`POST /api/support/ask`)**: Uses `OpenAiCompatibleAnswerGenerator` when `APP_AI_API_KEY` is configured, grounded strictly in read-only PostgreSQL + Redis tools (`SupportToolsService`) and `DelayClassifierService`, with `DeterministicFallbackAnswerGenerator` when no LLM key is set or on provider failure.
