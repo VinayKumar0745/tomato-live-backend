@@ -1,0 +1,67 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: tomato-live-backend
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/tomato_live}
+    username: ${SPRING_DATASOURCE_USERNAME:tomato}
+    password: ${SPRING_DATASOURCE_PASSWORD:tomato_secret}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+
+springdoc:
+  swagger-ui:
+    path: /docs
+    operations-sorter: method
+  api-docs:
+    path: /v3/api-docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:dev-only-tomato-live-jwt-secret-key-minimum-32-bytes}
+    expiration-ms: ${APP_JWT_EXPIRATION_MS:86400000}
+  payment:
+    webhook-secret: ${APP_PAYMENT_WEBHOOK_SECRET:whsec_aiopen_r2_test}
+    tolerance-seconds: ${APP_PAYMENT_WEBHOOK_TOLERANCE_SECONDS:300}
+  eval:
+    hooks-enabled: ${APP_EVAL_ENABLED:${APP_EVAL_HOOKS_ENABLED:false}}
+  dispatch:
+    search-radius-km: ${APP_DISPATCH_SEARCH_RADIUS_KM:5.0}
+    max-radius-km: ${APP_DISPATCH_MAX_RADIUS_KM:15.0}
+    offer-ttl-seconds: ${APP_DISPATCH_OFFER_TTL_SECONDS:30}
+    max-retries: ${APP_DISPATCH_MAX_RETRIES:5}
+  location:
+    offline-threshold-seconds: 60
+  eta:
+    average-speed-kmh: 25.0
+    prep-time-minutes: 10
+    stale-location-seconds: 60
+  ai:
+    api-key: ${APP_AI_API_KEY:}
+    model: ${APP_AI_MODEL:}
